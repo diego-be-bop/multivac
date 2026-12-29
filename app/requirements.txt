@@ -1,0 +1,2 @@
+# Dipendenze dell'app desktop, nel .venv del progetto. pywebview usa WebView2, già in Windows 11.
+pywebview==6.2.1

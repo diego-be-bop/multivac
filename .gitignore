@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+# Weights and llama.cpp: too large, download them
+*.gguf
+models/weights/
+tools/
+# Local data: personal questions and saved answers
+data/
+*.log

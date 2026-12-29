@@ -1,0 +1,74 @@
+{
+  "summary": {
+    "date": "2026-12-19T21:42:47",
+    "model": "MiniCPM5-2B-Q4_K_M.gguf",
+    "split": "visible",
+    "config": "A",
+    "thinking": false,
+    "max_tokens": 1024,
+    "n": 3,
+    "passed": 0,
+    "pass_at_1": 0.0,
+    "median_s": 16.5,
+    "max_s": 40.9,
+    "over_threshold": 0,
+    "median_gen_tok_s": 20.34,
+    "load_s": 3.1,
+    "peak_ram_gb": 2.9,
+    "by_category": {
+      "data": "0/2",
+      "strings": "0/1"
+    }
+  },
+  "rows": [
+    {
+      "task": "visible/v18_eval_expression",
+      "category": "strings",
+      "libs": [],
+      "passed": false,
+      "elapsed_s": 40.9,
+      "over_threshold": false,
+      "finish_reason": "stop",
+      "gen_tokens": 746,
+      "gen_tok_s": 19.88,
+      "prompt_tok_s": 85.15,
+      "reasoning_chars": 0,
+      "error": "ss.py\", line 11, in <module>\n    task.check(getattr(sol, task.ENTRY))\n  File \"C:\\multivac\\evals\\python\\visible\\v18_eval_expression.py\", line 123, in check\n    assert same(f(e), v), (e, f(e), v)\n                ^^^^\n  File \"<tmp>\\multivac-eval-6d4hpvee\\solution.py\", line 105, in evaluate\n    return apply_rpn(rpn)\n           ^^^^^^^^^^^^^^\nIndexError: pop from empty list\n",
+      "response": "```python\ndef evaluate(expr: str):\n    # Tokenize the expression\n    tokens = []\n    i = 0\n    n = len(expr)\n    while i < n:\n        c = expr[i]\n        if c.isspace():\n            i += 1\n            continue\n        if c.isdigit():\n            j = i\n            while j < n and expr[j].isdigit():\n                j += 1\n            tokens.append(int(expr[i:j]))\n            i = j\n        elif c in '+-*/()':\n            tokens.append(c)\n            i += 1\n        else:\n            raise ValueError(f\"Invalid character: {c}\")\n    \n    # If tokenization yields no tokens, it's an empty or malformed expression\n    if not tokens:\n        raise ValueError(\"Empty expression\")\n    \n    # Shunting-yard to convert to RPN\n    def to_rpn(tokens):\n        output = []\n        op_stack = []\n        for token in tokens:\n            if isinstance(token, (int, float)):\n                output.append(token)\n            elif token in '+-*/%':\n                while op_stack and op_stack[-1] in '+-*/%' and precedence(op_stack[-1]) >= precedence(token):\n                    output.append(op_stack.pop())\n                op_stack.append(token)\n            elif token in '()-':\n                if token == '(':\n                    op_stack.append(token)\n                elif token == ')':\n                    while op_stack and op_stack[-1] != '(':\n                        output.append(op_stack.pop())\n                    op_stack.pop()  # pop '('\n            else:\n                raise ValueError(f\"Unexpected token: {token}\")\n        while op_stack:\n            output.append(op_stack.pop())\n        return output\n    \n    def precedence(op):\n        if op in '*//%':\n            return 3\n        if op in '+-':\n            return 2\n        return 1\n    \n    rpn = to_rpn(tokens)\n    \n    # Evaluate RPN\n    def apply_rpn(rpn):\n        stack = []\n        for token in rpn:\n            if isinstance(token, (int, float)):\n                stack.append(token)\n            else:\n                if not stack:\n                    raise ValueError(\"Malformed expression\")\n                b = stack.pop()\n                if token == '+':\n                    stack.append(b + stack.pop())\n                elif token == '-':\n                    a = stack.pop()\n                    stack.append(a - stack.pop())\n                elif token == '*':\n                    stack.append(stack.pop() * stack.pop())\n                elif token == '/':\n                    a = stack.pop()\n                    b = stack.pop()\n                    if b == 0:\n                        raise ZeroDivisionError(\"Division by zero\")\n                    stack.append(a / b)\n                elif token == '//':\n                    a = stack.pop()\n                    b = stack.pop()\n                    if b == 0:\n                        raise ZeroDivisionError(\"Division by zero\")\n                    stack.append(a // b)\n                elif token == '%':\n                    a = stack.pop()\n                    b = stack.pop()\n                    if b == 0:\n                        raise ZeroDivisionError(\"Division by zero\")\n                    stack.append(a % b)\n                elif token == '**':\n                    a = stack.pop()\n                    b = stack.pop()\n                    stack.append(a ** b)\n                else:\n                    raise ValueError(f\"Unknown operator: {token}\")\n        if len(stack) != 1:\n            raise ValueError(\"Malformed expression\")\n        return stack[0]\n    \n    return apply_rpn(rpn)\n```"
+    },
+    {
+      "task": "visible/v26_rolling_zscore",
+      "category": "data",
+      "libs": [
+        "numpy"
+      ],
+      "passed": false,
+      "elapsed_s": 11.6,
+      "over_threshold": false,
+      "finish_reason": "stop",
+      "gen_tokens": 168,
+      "gen_tok_s": 20.34,
+      "prompt_tok_s": 77.53,
+      "reasoning_chars": 0,
+      "error": "timeout (30s)",
+      "response": "```python\nimport numpy as np\n\ndef rolling_zscore(x, window: int) -> np.ndarray:\n    if window < 1:\n        raise ValueError(\"window must be >= 1\")\n    x = np.asarray(x, dtype=float)\n    n = len(x)\n    result = np.full(n, np.nan)\n    if window >= 1:\n        for i in range(window - 1, n):\n            segment = x[i - window + 1 : i + 1]\n            mean = np.mean(segment)\n            std = np.std(segment, ddof=0)\n            if std < 1e-12:\n                result[i] = 0.0\n            else:\n                result[i] = (x[i] - mean) / std\n    return result\n```"
+    },
+    {
+      "task": "visible/v27_top_products_per_region",
+      "category": "data",
+      "libs": [
+        "pandas"
+      ],
+      "passed": false,
+      "elapsed_s": 16.5,
+      "over_threshold": false,
+      "finish_reason": "stop",
+      "gen_tokens": 277,
+      "gen_tok_s": 20.72,
+      "prompt_tok_s": 82.02,
+      "reasoning_chars": 0,
+      "error": " File \"<tmp>\\multivac-eval-w2zuvgqo\\harness.py\", line 11, in <module>\n    task.check(getattr(sol, task.ENTRY))\n  File \"C:\\multivac\\evals\\python\\visible\\v27_top_products_per_region.py\", line 44, in check\n    assert run(ex, 5) == [(\"N\", \"a\", 8.0), (\"N\", \"b\", 7.0), (\"S\", \"c\", 1.0)]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "response": "```python\nimport pandas as pd\n\ndef top_products(sales: pd.DataFrame, n: int) -> pd.DataFrame:\n    # Compute total amount per region and product, treating NaN as 0\n    grp = sales.groupby(['region', 'product'], as_index=False)['amount'].sum()\n    grp['amount'] = grp['amount'].fillna(0.0)\n    \n    # For each region, keep top n products by total amount, tie-break by product name ascending\n    result_rows = []\n    for region, sub in grp.groupby('region'):\n        # Sort by total descending, product ascending to break ties\n        sub_sorted = sub.sort_values(['amount', 'product'], ascending=[False, True])\n        top = sub_sorted.head(n)\n        for _, row in top.iterrows():\n            result_rows.append({'region': row['region'], 'product': row['product'], 'total': row['amount']})\n    \n    if not result_rows:\n        return pd.DataFrame(columns=['region', 'product', 'total'])\n    \n    result = pd.DataFrame(result_rows, columns=['region', 'product', 'total'])\n    # Sort by region ascending, total descending, product ascending\n    result = result.sort_values(['region', 'total', 'product']).reset_index(drop=True)\n    return result\n```"
+    }
+  ]
+}

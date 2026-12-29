@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="ask">
+<canvas id="scene" aria-hidden="true"></canvas><canvas id="over" aria-hidden="true"></canvas>
+<header>
+  <button id="home" aria-label="Gold, new question"><canvas id="mark" aria-hidden="true"></canvas>Gold</button>
+  <button id="toArchive" class="act">Archive</button>
+</header>
+<main>
+  <section id="ask" class="view" aria-label="Question">
+    <form id="form">
+      <textarea id="q" rows="1" aria-label="Your Python question" placeholder="Ask Gold" spellcheck="false" title="Enter to ask, Shift+Enter for a new line"></textarea>
+      <div class="under"><span id="hint" class="quiet" role="status"></span><button type="button" id="addEx" class="act" hidden>Add an example</button></div>
+      <div class="pair" id="pair"><label>Input<input id="exIn" placeholder="e.g. [3, 1, 2]" spellcheck="false"></label><label>Output<input id="exOut" placeholder="e.g. [1, 2, 3]" spellcheck="false"></label></div>
+    </form>
+  </section>
+  <section id="wait" class="view" aria-label="Working"><p id="phase" aria-hidden="true"></p><button id="stop" class="act">Stop</button></section>
+  <section id="answer" class="view" aria-labelledby="label" tabindex="-1">
+    <div id="sheet">
+      <div id="verdict"><canvas id="seal" aria-hidden="true"></canvas><div><h1 id="label"></h1><p id="note"></p></div></div>
+      <p id="asked"></p><button id="whole" class="act" hidden></button>
+      <details id="why" hidden><summary>What went wrong</summary><pre tabindex="0"></pre></details>
+      <div id="body"></div>
+      <form id="more"><p>With an example Gold can check itself and try again, up to 8 times.</p>
+        <div class="pair on"><label>Input<input id="moreIn" placeholder="e.g. [3, 1, 2]" spellcheck="false"></label><label>Output<input id="moreOut" placeholder="e.g. [1, 2, 3]" spellcheck="false"></label></div>
+        <p id="moreHint" role="status"></p><button class="act">Try again with the example</button></form>
+      <div class="next"><button id="again" class="act">New question</button><button id="edit" class="act">Edit question</button><button id="keep" class="act">Save to archive</button></div>
+    </div>
+  </section>
+  <section id="archive" class="view" aria-label="Archive"><div id="shelf"><input id="find" aria-label="Search the archive" placeholder="Search" spellcheck="false" hidden><p id="none" class="quiet"></p><ul id="saved"></ul></div></section>
+</main>
+<p id="spoken" class="sr" role="status"></p>
+<script src="scene.js"></script><script src="seal.js"></script><script src="growth.js"></script><script src="app.js"></script>
+</body>
+</html>
